@@ -1,5 +1,6 @@
 # Minati VCam
 
+
 A modern **LibXposed (API 101 / 102)** Virtual Camera module built with **Kotlin**, **Jetpack Compose**, and **OpenGL ES 2.0 / EGL14** for **Android 12 – 17**.
 
 **Developer:** Professor Minati ([@professorminati](https://t.me/ProfessorMinati))  
