@@ -1,0 +1,6 @@
+{
+  "name": "Minati VCam",
+  "description": "System-level Xposed/LSPosed Virtual Camera Engine for Android 12-17 by Professor Minati (@professorminati). Intercepts Camera1, Camera2, CameraX, and ImageReader feeds with OpenGL ES hardware rendering, live network streams, and floating real/virtual switching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

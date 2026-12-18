@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Minati VCam</string>
+    <string name="xposed_description">Minati VCam — System-level Virtual Camera Engine (Android 12–17) by Professor Minati (@professorminati)</string>
+    <string name="developer_name">Professor Minati</string>
+    <string name="developer_telegram">\@professorminati</string>
+    <string name="developer_telegram_url">https://t.me/CyberHell_X</string>
+    <string name="android_compat_badge">Android 12 – 17 (API 31–37)</string>
+
+    <string name="nav_studio">Studio</string>
+    <string name="nav_hooks">Hooks</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_logs">Logs</string>
+
+    <string name="master_switch_title">Virtual Camera Engine</string>
+    <string name="mode_virtual">VIRTUAL FEED</string>
+    <string name="lsposed_active">Activated in LSPosed</string>
+    <string name="lsposed_standby">Not Activated in LSPosed</string>
+
+    <string name="source_video">Video File</string>
+    <string name="source_image">Static Image</string>
+    <string name="source_stream">Live Stream</string>
+    <string name="source_pattern">Test Pattern</string>
+
+    <string name="pick_video">Select Video</string>
+    <string name="pick_image">Select Image</string>
+    <string name="set_stream_url">Network Stream URL</string>
+    <string name="launch_floating_overlay">Launch Floating Switch</string>
+    <string name="stop_floating_overlay">Stop Floating Switch</string>
+    <string name="open_telegram">Contact \@professorminati</string>
+    <string name="copy_telegram">Copy \@professorminati</string>
+
+    <string name="notif_channel_name">Minati VCam Overlay</string>
+    <string name="notif_channel_desc">Quick controls for Minati VCam virtual camera feed</string>
+    <string name="notif_stop_action">Stop Overlay</string>
+</resources>
