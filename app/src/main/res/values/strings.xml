@@ -33,4 +33,112 @@
     <string name="notif_channel_name">Minati VCam Overlay</string>
     <string name="notif_channel_desc">Quick controls for Minati VCam virtual camera feed</string>
     <string name="notif_stop_action">Stop Overlay</string>
+
+    <string name="action_join">Join</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="telegram_join_title">Join My Telegram</string>
+    <string name="telegram_join_message">Join our Telegram channel for updates, modules &amp; support:\nhttps://t.me/CyberHell_X</string>
+
+    <string name="rotation_auto">Auto</string>
+    <string name="rotation_0">0°</string>
+    <string name="rotation_90">90°</string>
+    <string name="rotation_180">180°</string>
+    <string name="rotation_270">270°</string>
+    <string name="scale_center_crop">Center Crop</string>
+    <string name="scale_fit">Fit</string>
+    <string name="scale_stretch">Stretch</string>
+
+    <string name="quick_mirror">Mirror</string>
+    <string name="quick_flip">Flip</string>
+    <string name="audio_on">Audio On</string>
+    <string name="audio_muted">Muted</string>
+    <string name="media_feed_source">Media Feed Source</string>
+    <string name="configure_stream">Configure RTSP / RTMP / HLS Stream</string>
+    <string name="stream_value">Stream: %1$s</string>
+    <string name="stream_dialog_title">Live Network Stream</string>
+    <string name="stream_dialog_message">Enter an RTSP, RTMP, HLS (.m3u8), or HTTP video feed URL to redirect directly into target camera sessions.</string>
+    <string name="stream_url_label">Stream URL</string>
+    <string name="apply_stream">Apply Stream</string>
+    <string name="hero_banner_content_description">Minati VCam Studio Lens Banner</string>
+    <string name="lsposed_activated_successfully">Successfully Activated in LSPosed</string>
+    <string name="developer_badge">Dev: Professor Minati • \@professorminati</string>
+    <string name="open_telegram_content_description">Open Telegram</string>
+    <string name="engine_active_description">Active for LSPosed-ticked apps (untick app in LSPosed for Real Camera)</string>
+    <string name="engine_paused_description">Engine paused (real camera untouched)</string>
+    <string name="liveness">Liveness</string>
+    <string name="liveness_on">Liveness On</string>
+    <string name="float_switch">Float Switch</string>
+    <string name="stop_float">Stop Float</string>
+    <string name="liveness_shake_speed">Liveness Shake Speed</string>
+    <string name="liveness_speed_subtle">Subtle</string>
+    <string name="liveness_speed_natural">Natural</string>
+    <string name="liveness_speed_active">Active</string>
+
+    <string name="hooks_pipelines_title">System-Level Hooking Pipelines</string>
+    <string name="hooks_pipelines_description">Engineered for Android 12–17 (API 31–37) to fix black screens &amp; missing video feeds across CameraX, WebRTC, and modern apps.</string>
+    <string name="hook_camera2_title">Camera2 SessionConfiguration &amp; Extensions</string>
+    <string name="hook_camera2_subtitle">Hooks OutputConfiguration, SessionConfiguration &amp; Android 12+ ExtensionSession</string>
+    <string name="hook_imagereader_title">ImageReader YUV_420_888 &amp; JPEG Injection</string>
+    <string name="hook_imagereader_subtitle">Fixes WhatsApp, Telegram, Zoom, CameraX ImageAnalysis &amp; KYC apps reading raw buffers</string>
+    <string name="hook_mediacodec_title">MediaCodec &amp; CaptureRequest Target Redirect</string>
+    <string name="hook_mediacodec_subtitle">Redirects dynamic video call &amp; recording encoder surfaces added mid-session</string>
+    <string name="hook_camera1_title">Legacy Camera1 NV21 &amp; PictureCallback</string>
+    <string name="hook_camera1_subtitle">Hooks android.hardware.Camera preview callbacks &amp; still photo capture</string>
+    <string name="hook_autorotate_title">Auto-Rotation Metadata &amp; Characteristics</string>
+    <string name="hook_autorotate_subtitle">Parses MP4 orientation tags &amp; aligns CameraCharacteristics sensor matrix</string>
+    <string name="gl_matrix_fps_title">OpenGL ES Matrix &amp; Frame Rate</string>
+    <string name="output_rotation">Output Rotation</string>
+    <string name="aspect_scale_mode">Aspect Scale Mode</string>
+    <string name="target_render_fps">Target Render FPS</string>
+    <string name="fps_value">%1$d FPS</string>
+
+    <string name="developer_content_description">Developer Professor Minati</string>
+    <string name="developer_telegram_line">Developer: Professor Minati • Telegram \@professorminati</string>
+    <string name="about_description">System-level Xposed/LSPosed Virtual Camera Engine built for Android 12–17 (Device: Android %1$s / API %2$d). Supports Camera2 SessionConfiguration, ExtensionSession, ImageReader YUV/JPEG injection, Legacy Camera1 NV21, and live floating control.</string>
+    <string name="join_telegram">Join Telegram</string>
+    <string name="bug_report">Bug Report</string>
+    <string name="setup_guide_title">LSPosed Setup Guide (Android 12–17)</string>
+    <string name="setup_guide_body">1. Enable Minati VCam inside LSPosed Manager.\n2. Do NOT tick System Framework (not needed — keeps your phone fast with zero reboot lag). Simply tick only the target apps you want to inject (Camera, Chrome, WhatsApp, Telegram, KYC apps, etc.).\n3. Force-stop and reopen the target app after ticking it (untick the app anytime in LSPosed to restore its real camera).\n4. Keep Engine ARMED so the background media bridge stays active, and use the Floating Panel for Zoom, Rotate, Mirror, Flip, Liveness &amp; Position.</string>
+    <string name="live_hook_telemetry">Live Hook Telemetry (%1$d)</string>
+    <string name="test_ipc">Test IPC</string>
+    <string name="clear_logs_content_description">Clear logs</string>
+    <string name="no_hook_events">No hook events captured yet. Tap Test IPC or launch a scoped camera app.</string>
+
+    <string name="preview_no_video_title">No Video Selected</string>
+    <string name="preview_no_video_subtitle">Tap Select Video below to load MP4 / MOV / MKV</string>
+    <string name="preview_no_stream_title">No Stream URL Configured</string>
+    <string name="preview_no_stream_subtitle">Enter an RTSP, RTMP, HLS (.m3u8), or HTTP stream</string>
+    <string name="preview_image_content_description">Virtual camera image preview</string>
+    <string name="preview_no_image_title">No Image Selected</string>
+    <string name="preview_no_image_subtitle">Tap Select Image below to inject a static photo</string>
+    <string name="preview_virtual_liveness">VIRTUAL • LIVENESS</string>
+    <string name="preview_stream_unavailable_title">Stream Buffering / Unreachable</string>
+    <string name="preview_video_unavailable_title">Video Preview Unavailable</string>
+    <string name="preview_playback_error">Playback error code %1$d</string>
+    <string name="preview_unable_open_media">Unable to open media</string>
+
+    <string name="overlay_open_controls_content_description">Open Minati VCam quick controls</string>
+    <string name="overlay_minimize_content_description">Minimize floating panel</string>
+    <string name="overlay_hide_content_description">Hide floating button</string>
+    <string name="overlay_live">〰 Live</string>
+    <string name="overlay_position_initial" formatted="false">Position (Slow Nudge): 0%, 0%</string>
+    <string name="overlay_position_value">Move (Slow): %1$d%%, %2$d%%</string>
+    <string name="overlay_reset_position_content_description">Reset position to center</string>
+    <string name="overlay_zoom_initial">Zoom: 1.00x</string>
+    <string name="overlay_zoom_value">Zoom: %1$s (Tap or Hold)</string>
+    <string name="overlay_zoom_out">− Out</string>
+    <string name="overlay_zoom_out_content_description">Zoom out photo or video</string>
+    <string name="overlay_reset_zoom_content_description">Reset zoom to 1.00x</string>
+    <string name="overlay_zoom_in">+ In</string>
+    <string name="overlay_zoom_in_content_description">Zoom in photo or video</string>
+    <string name="notif_status_liveness">Virtual Camera + Liveness Active • \@professorminati</string>
+    <string name="notif_status_ready">Virtual Camera Engine Ready • \@professorminati</string>
+
+    <string name="status_loaded">Loaded %1$s</string>
+    <string name="status_failed_import_video">Failed to import selected video</string>
+    <string name="status_failed_import_image">Failed to import selected image</string>
+    <string name="status_ipc_bridge_ok">IPC &amp; Bridge verified OK</string>
+    <string name="status_ipc_check_failed">IPC check failed</string>
+    <string name="preview_builtin_smpte_pattern">Built-in SMPTE Studio Pattern</string>
 </resources>
+

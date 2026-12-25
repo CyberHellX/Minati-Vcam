@@ -24,7 +24,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.model.RotationMode
 import com.example.model.ScaleMode
 import com.example.model.VirtualCamConfig
@@ -60,19 +62,19 @@ fun HooksScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        text = "System-Level Hooking Pipelines",
+                        text = stringResource(R.string.hooks_pipelines_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Engineered for Android 12–17 (API 31–37) to fix black screens & missing video feeds across CameraX, WebRTC, and modern apps.",
+                        text = stringResource(R.string.hooks_pipelines_description),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
                     PipelineToggleRow(
-                        title = "Camera2 SessionConfiguration & Extensions",
-                        subtitle = "Hooks OutputConfiguration, SessionConfiguration & Android 12+ ExtensionSession",
+                        title = stringResource(R.string.hook_camera2_title),
+                        subtitle = stringResource(R.string.hook_camera2_subtitle),
                         checked = cfg.hookCamera2SessionConfig,
                         testTag = "hook_camera2_switch",
                         onCheckedChange = { checked ->
@@ -82,8 +84,8 @@ fun HooksScreen(
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
 
                     PipelineToggleRow(
-                        title = "ImageReader YUV_420_888 & JPEG Injection",
-                        subtitle = "Fixes WhatsApp, Telegram, Zoom, CameraX ImageAnalysis & KYC apps reading raw buffers",
+                        title = stringResource(R.string.hook_imagereader_title),
+                        subtitle = stringResource(R.string.hook_imagereader_subtitle),
                         checked = cfg.hookImageReaderYuv,
                         testTag = "hook_imagereader_switch",
                         onCheckedChange = { checked ->
@@ -93,8 +95,8 @@ fun HooksScreen(
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
 
                     PipelineToggleRow(
-                        title = "MediaCodec & CaptureRequest Target Redirect",
-                        subtitle = "Redirects dynamic video call & recording encoder surfaces added mid-session",
+                        title = stringResource(R.string.hook_mediacodec_title),
+                        subtitle = stringResource(R.string.hook_mediacodec_subtitle),
                         checked = cfg.hookMediaCodecInput,
                         testTag = "hook_mediacodec_switch",
                         onCheckedChange = { checked ->
@@ -104,8 +106,8 @@ fun HooksScreen(
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
 
                     PipelineToggleRow(
-                        title = "Legacy Camera1 NV21 & PictureCallback",
-                        subtitle = "Hooks android.hardware.Camera preview callbacks & still photo capture",
+                        title = stringResource(R.string.hook_camera1_title),
+                        subtitle = stringResource(R.string.hook_camera1_subtitle),
                         checked = cfg.hookCamera1Legacy,
                         testTag = "hook_camera1_switch",
                         onCheckedChange = { checked ->
@@ -115,8 +117,8 @@ fun HooksScreen(
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
 
                     PipelineToggleRow(
-                        title = "Auto-Rotation Metadata & Characteristics",
-                        subtitle = "Parses MP4 orientation tags & aligns CameraCharacteristics sensor matrix",
+                        title = stringResource(R.string.hook_autorotate_title),
+                        subtitle = stringResource(R.string.hook_autorotate_subtitle),
                         checked = cfg.autoRotateMetadata && cfg.spoofCharacteristics,
                         testTag = "hook_autorotate_switch",
                         onCheckedChange = { checked ->
@@ -142,13 +144,13 @@ fun HooksScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        text = "OpenGL ES Matrix & Frame Rate",
+                        text = stringResource(R.string.gl_matrix_fps_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )
 
                     Text(
-                        text = "Output Rotation",
+                        text = stringResource(R.string.output_rotation),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -160,7 +162,7 @@ fun HooksScreen(
                             FilterChip(
                                 selected = cfg.rotationMode == mode,
                                 onClick = { onSelectRotation(mode) },
-                                label = { Text(mode.label) },
+                                label = { Text(stringResource(mode.labelRes)) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                                     selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -171,7 +173,7 @@ fun HooksScreen(
                     }
 
                     Text(
-                        text = "Aspect Scale Mode",
+                        text = stringResource(R.string.aspect_scale_mode),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -183,7 +185,7 @@ fun HooksScreen(
                             FilterChip(
                                 selected = cfg.scaleMode == mode,
                                 onClick = { onSelectScale(mode) },
-                                label = { Text(mode.label) },
+                                label = { Text(stringResource(mode.labelRes)) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                                     selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -194,7 +196,7 @@ fun HooksScreen(
                     }
 
                     Text(
-                        text = "Target Render FPS",
+                        text = stringResource(R.string.target_render_fps),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -203,7 +205,7 @@ fun HooksScreen(
                             FilterChip(
                                 selected = cfg.targetFps == fps,
                                 onClick = { onSelectFps(fps) },
-                                label = { Text("$fps FPS") },
+                                label = { Text(stringResource(R.string.fps_value, fps)) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                                     selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer

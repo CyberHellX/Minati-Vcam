@@ -45,12 +45,14 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import coil.compose.AsyncImage
 import coil.request.CachePolicy
 import coil.request.ImageRequest
+import com.example.R
 import com.example.model.LivenessMotion
 import com.example.model.MediaSourceType
 import com.example.model.ScaleMode
@@ -135,8 +137,8 @@ fun VirtualPreviewStage(
                     }
                 } else {
                     EmptySourceHint(
-                        title = "No Video Selected",
-                        subtitle = "Tap Select Video below to load MP4 / MOV / MKV"
+                        title = stringResource(R.string.preview_no_video_title),
+                        subtitle = stringResource(R.string.preview_no_video_subtitle)
                     )
                 }
             }
@@ -162,8 +164,8 @@ fun VirtualPreviewStage(
                     }
                 } else {
                     EmptySourceHint(
-                        title = "No Stream URL Configured",
-                        subtitle = "Enter an RTSP, RTMP, HLS (.m3u8), or HTTP stream"
+                        title = stringResource(R.string.preview_no_stream_title),
+                        subtitle = stringResource(R.string.preview_no_stream_subtitle)
                     )
                 }
             }
@@ -195,7 +197,7 @@ fun VirtualPreviewStage(
                     ) {
                         AsyncImage(
                             model = req,
-                            contentDescription = "Virtual camera image preview",
+                            contentDescription = stringResource(R.string.preview_image_content_description),
                             contentScale = contentScale,
                             modifier = Modifier
                                 .fillMaxSize()
@@ -204,8 +206,8 @@ fun VirtualPreviewStage(
                     }
                 } else {
                     EmptySourceHint(
-                        title = "No Image Selected",
-                        subtitle = "Tap Select Image below to inject a static photo"
+                        title = stringResource(R.string.preview_no_image_title),
+                        subtitle = stringResource(R.string.preview_no_image_subtitle)
                     )
                 }
             }
@@ -262,7 +264,7 @@ fun VirtualPreviewStage(
                         modifier = Modifier.size(14.dp)
                     )
                     Text(
-                        text = if (config.livenessEnabled) "VIRTUAL • LIVENESS" else "VIRTUAL FEED",
+                        text = if (config.livenessEnabled) stringResource(R.string.preview_virtual_liveness) else stringResource(R.string.mode_virtual),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = if (config.enabled) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
@@ -300,8 +302,16 @@ fun VirtualPreviewStage(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                val sourceLabel = stringResource(config.sourceType.labelRes)
+                val builtinPatternLabel = stringResource(R.string.preview_builtin_smpte_pattern)
+                val liveStreamLabel = stringResource(R.string.source_stream)
+                val displayName = when (config.mediaDisplayName) {
+                    "Built-in SMPTE Studio Pattern" -> builtinPatternLabel
+                    "Live Stream" -> liveStreamLabel
+                    else -> config.mediaDisplayName.ifBlank { sourceLabel }
+                }
                 Text(
-                    text = config.mediaDisplayName.ifBlank { config.sourceType.label },
+                    text = displayName,
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1
@@ -332,6 +342,7 @@ private fun VideoTexturePreview(
     audioEnabled: Boolean,
     isStream: Boolean
 ) {
+    val context = LocalContext.current
     var errorText by remember(sourcePath) { mutableStateOf<String?>(null) }
     var mediaPlayer by remember(sourcePath) { mutableStateOf<MediaPlayer?>(null) }
     var decoderSurface by remember(sourcePath) { mutableStateOf<Surface?>(null) }
@@ -386,7 +397,7 @@ private fun VideoTexturePreview(
 
     if (errorText != null) {
         EmptySourceHint(
-            title = if (isStream) "Stream Buffering / Unreachable" else "Video Preview Unavailable",
+            title = if (isStream) stringResource(R.string.preview_stream_unavailable_title) else stringResource(R.string.preview_video_unavailable_title),
             subtitle = errorText ?: ""
         )
     } else {
@@ -428,14 +439,14 @@ private fun VideoTexturePreview(
                                     }
                                     setOnPreparedListener { it.start() }
                                     setOnErrorListener { _, what, _ ->
-                                        errorText = "Playback error code $what"
+                                        errorText = context.getString(R.string.preview_playback_error, what)
                                         true
                                     }
                                     prepareAsync()
                                 }
                                 mediaPlayer = mp
                             }.onFailure {
-                                errorText = it.message ?: "Unable to open media"
+                                errorText = it.message ?: context.getString(R.string.preview_unable_open_media)
                             }
                         }
 

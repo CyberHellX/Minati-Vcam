@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.annotation.StringRes
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -50,6 +51,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -68,13 +70,13 @@ import com.example.ui.theme.MinatiVCamTheme
 
 private enum class MinatiRoute(
     val route: String,
-    val label: String,
+    @StringRes val labelRes: Int,
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector
 ) {
-    STUDIO("studio", "Studio", Icons.Rounded.Videocam, Icons.Outlined.Videocam),
-    HOOKS("hooks", "Hooks", Icons.Rounded.Tune, Icons.Outlined.Tune),
-    LOGS("logs", "Logs", Icons.Rounded.Terminal, Icons.Outlined.Terminal)
+    STUDIO("studio", R.string.nav_studio, Icons.Rounded.Videocam, Icons.Outlined.Videocam),
+    HOOKS("hooks", R.string.nav_hooks, Icons.Rounded.Tune, Icons.Outlined.Tune),
+    LOGS("logs", R.string.nav_logs, Icons.Rounded.Terminal, Icons.Outlined.Terminal)
 }
 
 class MainActivity : ComponentActivity() {
@@ -195,10 +197,10 @@ fun MinatiVCamApp(viewModel: MinatiVCamViewModel = viewModel()) {
                                 icon = {
                                     Icon(
                                         imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                        contentDescription = dest.label
+                                        contentDescription = stringResource(dest.labelRes)
                                     )
                                 },
-                                label = { Text(dest.label) },
+                                label = { Text(stringResource(dest.labelRes)) },
                                 modifier = Modifier.testTag("nav_${dest.route}")
                             )
                         }
@@ -229,10 +231,10 @@ fun MinatiVCamApp(viewModel: MinatiVCamViewModel = viewModel()) {
                                 icon = {
                                     Icon(
                                         imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                        contentDescription = dest.label
+                                        contentDescription = stringResource(dest.labelRes)
                                     )
                                 },
-                                label = { Text(dest.label) },
+                                label = { Text(stringResource(dest.labelRes)) },
                                 modifier = Modifier.testTag("rail_${dest.route}")
                             )
                         }
@@ -294,10 +296,10 @@ fun MinatiVCamApp(viewModel: MinatiVCamViewModel = viewModel()) {
         if (showTelegramJoinDialog) {
             AlertDialog(
                 onDismissRequest = { showTelegramJoinDialog = false },
-                title = { Text("Join My Telegram") },
+                title = { Text(stringResource(R.string.telegram_join_title)) },
                 text = {
                     Text(
-                        text = "Join our Telegram channel for updates, modules & support:\nhttps://t.me/CyberHell_X",
+                        text = stringResource(R.string.telegram_join_message),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -314,7 +316,7 @@ fun MinatiVCamApp(viewModel: MinatiVCamViewModel = viewModel()) {
                         },
                         modifier = Modifier.testTag("telegram_dialog_join_button")
                     ) {
-                        Text("Join")
+                        Text(stringResource(R.string.action_join))
                     }
                 },
                 dismissButton = {
@@ -322,7 +324,7 @@ fun MinatiVCamApp(viewModel: MinatiVCamViewModel = viewModel()) {
                         onClick = { showTelegramJoinDialog = false },
                         modifier = Modifier.testTag("telegram_dialog_cancel_button")
                     ) {
-                        Text("Cancel")
+                        Text(stringResource(R.string.action_cancel))
                     }
                 }
             )

@@ -280,7 +280,7 @@ class FloatingControlService : Service() {
                 setStroke((2f * density).toInt(), Color.parseColor("#FF22D3EE"))
             }
             elevation = 12 * density
-            contentDescription = "Open Minati VCam quick controls"
+            contentDescription = getString(R.string.overlay_open_controls_content_description)
             setOnClickListener { setExpanded(true, wm) }
         }
         miniBubbleView = miniBubble
@@ -314,14 +314,14 @@ class FloatingControlService : Service() {
         }
         val collapseBtn = makeHeaderIconButton("−", minTouch, density) {
             setExpanded(false, wm)
-        }.apply { contentDescription = "Minimize floating panel" }
+        }.apply { contentDescription = getString(R.string.overlay_minimize_content_description) }
         val closeBtn = makeHeaderIconButton("✕", minTouch, density) {
             if (VirtualCamRuntimeCache.latest.enabled) {
                 detachFloatingBubble()
             } else {
                 stopSelf()
             }
-        }.apply { contentDescription = "Hide floating button" }
+        }.apply { contentDescription = getString(R.string.overlay_hide_content_description) }
 
         headerRow.addView(titleTxt)
         headerRow.addView(collapseBtn)
@@ -346,15 +346,15 @@ class FloatingControlService : Service() {
             }
         }.also { rotBtnView = it }
 
-        val mirrorBtn = makeChipButton("⇄ Mirror", density, minTouch) {
+        val mirrorBtn = makeChipButton("⇄ " + getString(R.string.quick_mirror), density, minTouch) {
             updatePrefs { cfg -> cfg.copy(mirrorHorizontal = !cfg.mirrorHorizontal) }
         }.also { mirrorBtnView = it }
 
-        val flipBtn = makeChipButton("⇅ Flip", density, minTouch) {
+        val flipBtn = makeChipButton("⇅ " + getString(R.string.quick_flip), density, minTouch) {
             updatePrefs { cfg -> cfg.copy(flipVertical = !cfg.flipVertical) }
         }.also { flipBtnView = it }
 
-        val livenessBtn = makeChipButton("〰 Live", density, minTouch) {
+        val livenessBtn = makeChipButton(getString(R.string.overlay_live), density, minTouch) {
             updatePrefs { cfg -> cfg.copy(livenessEnabled = !cfg.livenessEnabled) }
         }.also { livenessBtnView = it }
 
@@ -365,7 +365,7 @@ class FloatingControlService : Service() {
 
         // Fine Position Label
         val posLabel = TextView(this).apply {
-            text = "Position (Slow Nudge): 0%, 0%"
+            text = getString(R.string.overlay_position_initial)
             textSize = 10.5f
             setTextColor(Color.parseColor("#FF94A3B8"))
             gravity = Gravity.CENTER
@@ -382,14 +382,14 @@ class FloatingControlService : Service() {
         dpadRow.addView(
             makeChipButton("●", density, minTouch) {
                 updatePrefs { cfg -> cfg.copy(panOffsetX = 0f, panOffsetY = 0f) }
-            }.apply { contentDescription = "Reset position to center" }
+            }.apply { contentDescription = getString(R.string.overlay_reset_position_content_description) }
         )
         dpadRow.addView(makeNudgeButton("▼", density, minTouch, dx = 0f, dy = -NUDGE_TAP_STEP))
         dpadRow.addView(makeNudgeButton("▶", density, minTouch, dx = NUDGE_TAP_STEP, dy = 0f))
 
         // Zoom Label & Controls (Zoom Out, Reset 1.00x, Zoom In)
         val zoomLabel = TextView(this).apply {
-            text = "Zoom: 1.00x"
+            text = getString(R.string.overlay_zoom_initial)
             textSize = 10.5f
             setTextColor(Color.parseColor("#FF94A3B8"))
             gravity = Gravity.CENTER
@@ -401,18 +401,18 @@ class FloatingControlService : Service() {
             gravity = Gravity.CENTER
         }
         zoomRow.addView(
-            makeZoomButton("− Out", density, minTouch, delta = -ZOOM_TAP_STEP)
-                .apply { contentDescription = "Zoom out photo or video" }
+            makeZoomButton(getString(R.string.overlay_zoom_out), density, minTouch, delta = -ZOOM_TAP_STEP)
+                .apply { contentDescription = getString(R.string.overlay_zoom_out_content_description) }
         )
         zoomRow.addView(
             makeChipButton("1.00x", density, minTouch) {
                 updatePrefs { cfg -> cfg.copy(zoomLevel = 1.0f) }
-            }.apply { contentDescription = "Reset zoom to 1.00x" }
+            }.apply { contentDescription = getString(R.string.overlay_reset_zoom_content_description) }
                 .also { zoomResetBtnView = it }
         )
         zoomRow.addView(
-            makeZoomButton("+ In", density, minTouch, delta = ZOOM_TAP_STEP)
-                .apply { contentDescription = "Zoom in photo or video" }
+            makeZoomButton(getString(R.string.overlay_zoom_in), density, minTouch, delta = ZOOM_TAP_STEP)
+                .apply { contentDescription = getString(R.string.overlay_zoom_in_content_description) }
         )
 
         panel.addView(headerRow)
@@ -662,10 +662,10 @@ class FloatingControlService : Service() {
             setTextColor(if (cfg.livenessEnabled) Color.parseColor("#FF06D6A0") else Color.parseColor("#FFE2E8F0"))
             background = chipBg(cfg.livenessEnabled, density)
         }
-        posLabelView?.text = "Move (Slow): ${(cfg.panOffsetX * 100).toInt()}%, ${(cfg.panOffsetY * 100).toInt()}%"
+        posLabelView?.text = getString(R.string.overlay_position_value, (cfg.panOffsetX * 100).toInt(), (cfg.panOffsetY * 100).toInt())
         val zoomFormatted = String.format(Locale.US, "%.2fx", cfg.zoomLevel.coerceIn(MIN_ZOOM, MAX_ZOOM))
         val zoomActive = abs(cfg.zoomLevel - 1.0f) > 0.01f
-        zoomLabelView?.text = "Zoom: $zoomFormatted (Tap or Hold)"
+        zoomLabelView?.text = getString(R.string.overlay_zoom_value, zoomFormatted)
         zoomResetBtnView?.apply {
             text = zoomFormatted
             setTextColor(if (zoomActive) Color.parseColor("#FF06D6A0") else Color.parseColor("#FFE2E8F0"))
@@ -702,9 +702,9 @@ class FloatingControlService : Service() {
         )
 
         val statusText = if (livenessOn) {
-            "Virtual Camera + Liveness Active • @professorminati"
+            getString(R.string.notif_status_liveness)
         } else {
-            "Virtual Camera Engine Ready • @professorminati"
+            getString(R.string.notif_status_ready)
         }
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
