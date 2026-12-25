@@ -1,28 +1,30 @@
 package com.example.model
 
 import android.os.SystemClock
+import androidx.annotation.StringRes
+import com.example.R
 import kotlin.math.cos
 import kotlin.math.sin
 
-enum class MediaSourceType(val label: String) {
-    VIDEO("Video File"),
-    IMAGE("Static Image"),
-    STREAM("Live Stream"),
-    TEST_PATTERN("Test Pattern")
+enum class MediaSourceType(@StringRes val labelRes: Int) {
+    VIDEO(R.string.source_video),
+    IMAGE(R.string.source_image),
+    STREAM(R.string.source_stream),
+    TEST_PATTERN(R.string.source_pattern)
 }
 
-enum class RotationMode(val degrees: Int, val label: String) {
-    AUTO(-1, "Auto"),
-    DEG_0(0, "0°"),
-    DEG_90(90, "90°"),
-    DEG_180(180, "180°"),
-    DEG_270(270, "270°")
+enum class RotationMode(val degrees: Int, @StringRes val labelRes: Int) {
+    AUTO(-1, R.string.rotation_auto),
+    DEG_0(0, R.string.rotation_0),
+    DEG_90(90, R.string.rotation_90),
+    DEG_180(180, R.string.rotation_180),
+    DEG_270(270, R.string.rotation_270)
 }
 
-enum class ScaleMode(val label: String) {
-    CENTER_CROP("Center Crop"),
-    FIT_CENTER("Fit"),
-    STRETCH("Stretch")
+enum class ScaleMode(@StringRes val labelRes: Int) {
+    CENTER_CROP(R.string.scale_center_crop),
+    FIT_CENTER(R.string.scale_fit),
+    STRETCH(R.string.scale_stretch)
 }
 
 data class LivenessSample(

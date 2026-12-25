@@ -75,6 +75,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.R
@@ -163,7 +164,7 @@ fun StudioScreen(
                     )
                     QuickActionTile(
                         icon = Icons.Rounded.SwapHoriz,
-                        label = "Mirror",
+                        label = stringResource(R.string.quick_mirror),
                         active = state.config.mirrorHorizontal,
                         onClick = onToggleMirror,
                         testTag = "quick_mirror_button",
@@ -171,7 +172,7 @@ fun StudioScreen(
                     )
                     QuickActionTile(
                         icon = Icons.Rounded.Flip,
-                        label = "Flip",
+                        label = stringResource(R.string.quick_flip),
                         active = state.config.flipVertical,
                         onClick = onToggleFlip,
                         testTag = "quick_flip_button",
@@ -179,7 +180,7 @@ fun StudioScreen(
                     )
                     QuickActionTile(
                         icon = if (state.config.audioEnabled) Icons.AutoMirrored.Rounded.VolumeUp else Icons.AutoMirrored.Rounded.VolumeOff,
-                        label = if (state.config.audioEnabled) "Audio On" else "Muted",
+                        label = if (state.config.audioEnabled) stringResource(R.string.audio_on) else stringResource(R.string.audio_muted),
                         active = state.config.audioEnabled,
                         onClick = onToggleAudio,
                         testTag = "quick_audio_button",
@@ -202,7 +203,7 @@ fun StudioScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        text = "Media Feed Source",
+                        text = stringResource(R.string.media_feed_source),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -216,7 +217,7 @@ fun StudioScreen(
                             FilterChip(
                                 selected = selected,
                                 onClick = { onSelectSourceType(src) },
-                                label = { Text(src.label) },
+                                label = { Text(stringResource(src.labelRes)) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                                     selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -239,7 +240,7 @@ fun StudioScreen(
                         ) {
                             Icon(Icons.Rounded.VideoFile, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text("Select Video")
+                            Text(stringResource(R.string.pick_video))
                         }
 
                         FilledTonalButton(
@@ -251,7 +252,7 @@ fun StudioScreen(
                         ) {
                             Icon(Icons.Rounded.PhotoLibrary, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text("Select Image")
+                            Text(stringResource(R.string.pick_image))
                         }
                     }
 
@@ -265,8 +266,8 @@ fun StudioScreen(
                         Icon(Icons.Rounded.LiveTv, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            if (state.config.streamUrl.isBlank()) "Configure RTSP / RTMP / HLS Stream"
-                            else "Stream: ${state.config.streamUrl}"
+                            if (state.config.streamUrl.isBlank()) stringResource(R.string.configure_stream)
+                            else stringResource(R.string.stream_value, state.config.streamUrl)
                         )
                     }
                 }
@@ -277,18 +278,18 @@ fun StudioScreen(
     if (showStreamDialog) {
         AlertDialog(
             onDismissRequest = { showStreamDialog = false },
-            title = { Text("Live Network Stream") },
+            title = { Text(stringResource(R.string.stream_dialog_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Enter an RTSP, RTMP, HLS (.m3u8), or HTTP video feed URL to redirect directly into target camera sessions.",
+                        text = stringResource(R.string.stream_dialog_message),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     OutlinedTextField(
                         value = streamDraft,
                         onValueChange = { streamDraft = it },
-                        label = { Text("Stream URL") },
+                        label = { Text(stringResource(R.string.stream_url_label)) },
                         placeholder = { Text("rtsp://192.168.1.50:8554/live") },
                         singleLine = true,
                         modifier = Modifier
@@ -305,12 +306,12 @@ fun StudioScreen(
                     },
                     modifier = Modifier.testTag("save_stream_button")
                 ) {
-                    Text("Apply Stream")
+                    Text(stringResource(R.string.apply_stream))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showStreamDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         )
@@ -332,7 +333,7 @@ private fun HeroStudioHeader(
     ) {
         Image(
             painter = painterResource(id = R.drawable.img_vcam_hero_1797452653688),
-            contentDescription = "Minati VCam Studio Lens Banner",
+            contentDescription = stringResource(R.string.hero_banner_content_description),
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
@@ -380,7 +381,7 @@ private fun HeroStudioHeader(
                             modifier = Modifier.size(14.dp)
                         )
                         Text(
-                            text = if (isModuleActive) "Successfully Activated in LSPosed" else "Not Activated in LSPosed",
+                            text = if (isModuleActive) stringResource(R.string.lsposed_activated_successfully) else stringResource(R.string.lsposed_standby),
                             style = MaterialTheme.typography.labelSmall,
                             color = if (isModuleActive) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onErrorContainer
                         )
@@ -426,13 +427,13 @@ private fun HeroStudioHeader(
                             modifier = Modifier.size(14.dp)
                         )
                         Text(
-                            text = "Dev: Professor Minati • @professorminati",
+                            text = stringResource(R.string.developer_badge),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                            contentDescription = "Open Telegram",
+                            contentDescription = stringResource(R.string.open_telegram_content_description),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(13.dp)
                         )
@@ -480,15 +481,15 @@ private fun MasterEngineCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Virtual Camera Engine",
+                        text = stringResource(R.string.master_switch_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
                         text = if (enabled) {
-                            "Active for LSPosed-ticked apps (untick app in LSPosed for Real Camera)"
+                            stringResource(R.string.engine_active_description)
                         } else {
-                            "Engine paused (real camera untouched)"
+                            stringResource(R.string.engine_paused_description)
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -530,7 +531,7 @@ private fun MasterEngineCard(
                 ) {
                     Icon(Icons.Rounded.Vibration, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(if (livenessEnabled) "Liveness On" else "Liveness")
+                    Text(if (livenessEnabled) stringResource(R.string.liveness_on) else stringResource(R.string.liveness))
                 }
 
                 FilledTonalButton(
@@ -542,7 +543,7 @@ private fun MasterEngineCard(
                 ) {
                     Icon(Icons.Rounded.Layers, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(if (isOverlayRunning) "Stop Float" else "Float Switch")
+                    Text(if (isOverlayRunning) stringResource(R.string.stop_float) else stringResource(R.string.float_switch))
                 }
             }
 
@@ -556,9 +557,9 @@ private fun MasterEngineCard(
             ) {
                 val speedFormatted = String.format(Locale.US, "%.1fx", livenessSpeed)
                 val feelLabel = when {
-                    livenessSpeed < 0.8f -> "Subtle"
-                    livenessSpeed <= 1.5f -> "Natural"
-                    else -> "Active"
+                    livenessSpeed < 0.8f -> stringResource(R.string.liveness_speed_subtle)
+                    livenessSpeed <= 1.5f -> stringResource(R.string.liveness_speed_natural)
+                    else -> stringResource(R.string.liveness_speed_active)
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -566,7 +567,7 @@ private fun MasterEngineCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Liveness Shake Speed",
+                        text = stringResource(R.string.liveness_shake_speed),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )

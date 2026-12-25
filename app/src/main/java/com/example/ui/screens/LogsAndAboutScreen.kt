@@ -40,7 +40,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.model.LogSeverity
 import com.example.ui.MinatiUiState
 import java.text.SimpleDateFormat
@@ -86,7 +88,7 @@ fun LogsAndAboutScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Person,
-                                contentDescription = "Developer Professor Minati",
+                                contentDescription = stringResource(R.string.developer_content_description),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(10.dp)
                             )
@@ -98,7 +100,7 @@ fun LogsAndAboutScreen(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Developer: Professor Minati • Telegram @professorminati",
+                                text = stringResource(R.string.developer_telegram_line),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -106,7 +108,7 @@ fun LogsAndAboutScreen(
                     }
 
                     Text(
-                        text = "System-level Xposed/LSPosed Virtual Camera Engine built for Android 12–17 (Device: Android ${Build.VERSION.RELEASE} / API ${Build.VERSION.SDK_INT}). Supports Camera2 SessionConfiguration, ExtensionSession, ImageReader YUV/JPEG injection, Legacy Camera1 NV21, and live floating control.",
+                        text = stringResource(R.string.about_description, Build.VERSION.RELEASE, Build.VERSION.SDK_INT),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -129,7 +131,7 @@ fun LogsAndAboutScreen(
                         ) {
                             Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Join Telegram", maxLines = 1)
+                            Text(stringResource(R.string.join_telegram), maxLines = 1)
                         }
                         OutlinedButton(
                             onClick = {
@@ -145,7 +147,7 @@ fun LogsAndAboutScreen(
                         ) {
                             Icon(Icons.Rounded.BugReport, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Bug Report", maxLines = 1)
+                            Text(stringResource(R.string.bug_report), maxLines = 1)
                         }
                     }
                 }
@@ -165,12 +167,12 @@ fun LogsAndAboutScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "LSPosed Setup Guide (Android 12–17)",
+                        text = stringResource(R.string.setup_guide_title),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "1. Enable Minati VCam inside LSPosed Manager.\n2. Do NOT tick System Framework (not needed — keeps your phone fast with zero reboot lag). Simply tick only the target apps you want to inject (Camera, Chrome, WhatsApp, Telegram, KYC apps, etc.).\n3. Force-stop and reopen the target app after ticking it (untick the app anytime in LSPosed to restore its real camera).\n4. Keep Engine ARMED so the background media bridge stays active, and use the Floating Panel for Zoom, Rotate, Mirror, Flip, Liveness & Position.",
+                        text = stringResource(R.string.setup_guide_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -196,7 +198,7 @@ fun LogsAndAboutScreen(
                         tint = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "Live Hook Telemetry (${state.logs.size})",
+                        text = stringResource(R.string.live_hook_telemetry, state.logs.size),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -208,13 +210,13 @@ fun LogsAndAboutScreen(
                     ) {
                         Icon(Icons.Rounded.BugReport, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Test IPC")
+                        Text(stringResource(R.string.test_ipc))
                     }
                     IconButton(
                         onClick = onClearLogs,
                         modifier = Modifier.testTag("clear_logs_button")
                     ) {
-                        Icon(Icons.Rounded.DeleteSweep, contentDescription = "Clear logs")
+                        Icon(Icons.Rounded.DeleteSweep, contentDescription = stringResource(R.string.clear_logs_content_description))
                     }
                 }
             }
@@ -223,7 +225,7 @@ fun LogsAndAboutScreen(
         if (state.logs.isEmpty()) {
             item {
                 Text(
-                    text = "No hook events captured yet. Tap Test IPC or launch a scoped camera app.",
+                    text = stringResource(R.string.no_hook_events),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(16.dp)

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Minati VCam</string>
+    <string name="xposed_description">Minati VCam — 系统级虚拟摄像头引擎（Android 12–17），作者 Professor Minati（\@professorminati）</string>
+    <string name="developer_name">Professor Minati</string>
+    <string name="developer_telegram">\@professorminati</string>
+    <string name="developer_telegram_url">https://t.me/CyberHell_X</string>
+    <string name="android_compat_badge">Android 12 – 17 (API 31–37)</string>
+
+    <string name="nav_studio">工作室</string>
+    <string name="nav_hooks">钩子</string>
+    <string name="nav_apps">应用</string>
+    <string name="nav_logs">日志</string>
+
+    <string name="master_switch_title">虚拟摄像头引擎</string>
+    <string name="mode_virtual">虚拟画面</string>
+    <string name="lsposed_active">已在 LSPosed 中激活</string>
+    <string name="lsposed_standby">未在 LSPosed 中激活</string>
+
+    <string name="source_video">视频文件</string>
+    <string name="source_image">静态图片</string>
+    <string name="source_stream">直播流</string>
+    <string name="source_pattern">测试图</string>
+
+    <string name="pick_video">选择视频</string>
+    <string name="pick_image">选择图片</string>
+    <string name="set_stream_url">网络推流地址</string>
+    <string name="launch_floating_overlay">启动悬浮开关</string>
+    <string name="stop_floating_overlay">关闭悬浮开关</string>
+    <string name="open_telegram">联系 \@professorminati</string>
+    <string name="copy_telegram">复制 \@professorminati</string>
+
+    <string name="notif_channel_name">Minati VCam 悬浮窗</string>
+    <string name="notif_channel_desc">Minati VCam 虚拟摄像头画面的快捷控制</string>
+    <string name="notif_stop_action">关闭悬浮窗</string>
+
+    <string name="action_join">加入</string>
+    <string name="action_cancel">取消</string>
+    <string name="telegram_join_title">加入我的 Telegram</string>
+    <string name="telegram_join_message">加入我们的 Telegram 频道，获取更新、模块与支持：\nhttps://t.me/CyberHell_X</string>
+
+    <string name="rotation_auto">自动</string>
+    <string name="rotation_0">0°</string>
+    <string name="rotation_90">90°</string>
+    <string name="rotation_180">180°</string>
+    <string name="rotation_270">270°</string>
+    <string name="scale_center_crop">居中裁剪</string>
+    <string name="scale_fit">完整适配</string>
+    <string name="scale_stretch">拉伸填充</string>
+
+    <string name="quick_mirror">镜像</string>
+    <string name="quick_flip">翻转</string>
+    <string name="audio_on">声音开</string>
+    <string name="audio_muted">已静音</string>
+    <string name="media_feed_source">媒体画面来源</string>
+    <string name="configure_stream">配置 RTSP / RTMP / HLS 推流</string>
+    <string name="stream_value">推流：%1$s</string>
+    <string name="stream_dialog_title">网络直播流</string>
+    <string name="stream_dialog_message">输入 RTSP、RTMP、HLS（.m3u8）或 HTTP 视频流地址，直接重定向到目标相机会话。</string>
+    <string name="stream_url_label">推流地址</string>
+    <string name="apply_stream">应用推流</string>
+    <string name="hero_banner_content_description">Minati VCam 工作室镜头横幅</string>
+    <string name="lsposed_activated_successfully">已在 LSPosed 中成功激活</string>
+    <string name="developer_badge">开发者：Professor Minati • \@professorminati</string>
+    <string name="open_telegram_content_description">打开 Telegram</string>
+    <string name="engine_active_description">已对 LSPosed 中勾选的应用生效（在 LSPosed 中取消勾选即可恢复真实摄像头）</string>
+    <string name="engine_paused_description">引擎已暂停（真实摄像头不受影响）</string>
+    <string name="liveness">活体微动</string>
+    <string name="liveness_on">活体微动：开</string>
+    <string name="float_switch">悬浮开关</string>
+    <string name="stop_float">关闭悬浮开关</string>
+    <string name="liveness_shake_speed">活体抖动速度</string>
+    <string name="liveness_speed_subtle">轻微</string>
+    <string name="liveness_speed_natural">自然</string>
+    <string name="liveness_speed_active">活跃</string>
+
+    <string name="hooks_pipelines_title">系统级钩子管线</string>
+    <string name="hooks_pipelines_description">专为 Android 12–17（API 31–37）打造，修复 CameraX、WebRTC 及现代应用中的黑屏与无画面问题。</string>
+    <string name="hook_camera2_title">Camera2 SessionConfiguration 与扩展会话</string>
+    <string name="hook_camera2_subtitle">钩住 OutputConfiguration、SessionConfiguration 与 Android 12+ ExtensionSession</string>
+    <string name="hook_imagereader_title">ImageReader YUV_420_888 与 JPEG 注入</string>
+    <string name="hook_imagereader_subtitle">修复 WhatsApp、Telegram、Zoom、CameraX ImageAnalysis 及 KYC 应用读取原始缓冲区的问题</string>
+    <string name="hook_mediacodec_title">MediaCodec 与 CaptureRequest 目标重定向</string>
+    <string name="hook_mediacodec_subtitle">重定向会话中途新增的视频通话与录制编码器 Surface</string>
+    <string name="hook_camera1_title">旧版 Camera1 NV21 与 PictureCallback</string>
+    <string name="hook_camera1_subtitle">钩住 android.hardware.Camera 预览回调与拍照</string>
+    <string name="hook_autorotate_title">自动旋转元数据与相机特性</string>
+    <string name="hook_autorotate_subtitle">解析 MP4 方向标签，并对齐 CameraCharacteristics 传感器矩阵</string>
+    <string name="gl_matrix_fps_title">OpenGL ES 矩阵与帧率</string>
+    <string name="output_rotation">输出旋转</string>
+    <string name="aspect_scale_mode">画面缩放模式</string>
+    <string name="target_render_fps">目标渲染帧率</string>
+    <string name="fps_value">%1$d FPS</string>
+
+    <string name="developer_content_description">开发者 Professor Minati</string>
+    <string name="developer_telegram_line">开发者：Professor Minati • Telegram \@professorminati</string>
+    <string name="about_description">面向 Android 12–17 的系统级 Xposed/LSPosed 虚拟摄像头引擎（本机：Android %1$s / API %2$d）。支持 Camera2 SessionConfiguration、ExtensionSession、ImageReader YUV/JPEG 注入、旧版 Camera1 NV21 与实时悬浮控制。</string>
+    <string name="join_telegram">加入 Telegram</string>
+    <string name="bug_report">问题反馈</string>
+    <string name="setup_guide_title">LSPosed 设置指南（Android 12–17）</string>
+    <string name="setup_guide_body">1. 在 LSPosed 管理器中启用 Minati VCam。\n2. 不要勾选“系统框架”（不需要——可保持手机流畅、无重启卡顿）。只勾选你想注入的目标应用（相机、Chrome、WhatsApp、Telegram、KYC 应用等）。\n3. 勾选后强制停止并重新打开目标应用（随时在 LSPosed 中取消勾选即可恢复真实摄像头）。\n4. 保持引擎处于 ARMED 状态，使后台媒体桥保持活跃，并使用悬浮面板进行缩放、旋转、镜像、翻转、活体微动与位置调整。</string>
+    <string name="live_hook_telemetry">实时钩子遥测（%1$d）</string>
+    <string name="test_ipc">测试 IPC</string>
+    <string name="clear_logs_content_description">清空日志</string>
+    <string name="no_hook_events">尚未捕获到钩子事件。点按“测试 IPC”，或启动一个已勾选作用域的相机应用。</string>
+
+    <string name="preview_no_video_title">未选择视频</string>
+    <string name="preview_no_video_subtitle">点按下方“选择视频”加载 MP4 / MOV / MKV</string>
+    <string name="preview_no_stream_title">未配置推流地址</string>
+    <string name="preview_no_stream_subtitle">输入 RTSP、RTMP、HLS（.m3u8）或 HTTP 推流地址</string>
+    <string name="preview_image_content_description">虚拟摄像头图片预览</string>
+    <string name="preview_no_image_title">未选择图片</string>
+    <string name="preview_no_image_subtitle">点按下方“选择图片”注入静态照片</string>
+    <string name="preview_virtual_liveness">虚拟画面 • 活体微动</string>
+    <string name="preview_stream_unavailable_title">推流缓冲中 / 无法连接</string>
+    <string name="preview_video_unavailable_title">视频预览不可用</string>
+    <string name="preview_playback_error">播放错误代码 %1$d</string>
+    <string name="preview_unable_open_media">无法打开媒体</string>
+
+    <string name="overlay_open_controls_content_description">打开 Minati VCam 快捷控制</string>
+    <string name="overlay_minimize_content_description">最小化悬浮面板</string>
+    <string name="overlay_hide_content_description">隐藏悬浮按钮</string>
+    <string name="overlay_live">〰 活体</string>
+    <string name="overlay_position_initial" formatted="false">位置（慢速微调）：0%，0%</string>
+    <string name="overlay_position_value">移动（慢速）：%1$d%%，%2$d%%</string>
+    <string name="overlay_reset_position_content_description">重置位置到中心</string>
+    <string name="overlay_zoom_initial">缩放：1.00x</string>
+    <string name="overlay_zoom_value">缩放：%1$s（点按或长按）</string>
+    <string name="overlay_zoom_out">− 缩小</string>
+    <string name="overlay_zoom_out_content_description">缩小照片或视频</string>
+    <string name="overlay_reset_zoom_content_description">重置缩放到 1.00x</string>
+    <string name="overlay_zoom_in">+ 放大</string>
+    <string name="overlay_zoom_in_content_description">放大照片或视频</string>
+    <string name="notif_status_liveness">虚拟摄像头 + 活体微动已激活 • \@professorminati</string>
+    <string name="notif_status_ready">虚拟摄像头引擎已就绪 • \@professorminati</string>
+
+    <string name="status_loaded">已加载 %1$s</string>
+    <string name="status_failed_import_video">导入所选视频失败</string>
+    <string name="status_failed_import_image">导入所选图片失败</string>
+    <string name="status_ipc_bridge_ok">IPC 与桥接验证通过</string>
+    <string name="status_ipc_check_failed">IPC 检查失败</string>
+    <string name="preview_builtin_smpte_pattern">内置 SMPTE 测试图</string>
+</resources>

@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.Build
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.R
 import com.example.data.HookLogRepository
 import com.example.data.MediaStorageHelper
 import com.example.data.VirtualCamPreferences
@@ -205,9 +206,9 @@ class MinatiVCamViewModel(application: Application) : AndroidViewModel(applicati
                     "Loaded video: ${info.displayName} (${info.width}x${info.height}, meta ${info.rotationDegrees}°)",
                     LogSeverity.SUCCESS
                 )
-                statusMessage.value = "Loaded ${info.displayName}"
+                statusMessage.value = getApplication<Application>().getString(R.string.status_loaded, info.displayName)
             } else {
-                statusMessage.value = "Failed to import selected video"
+                statusMessage.value = getApplication<Application>().getString(R.string.status_failed_import_video)
             }
         }
     }
@@ -233,9 +234,9 @@ class MinatiVCamViewModel(application: Application) : AndroidViewModel(applicati
                     "Loaded image: ${info.displayName} (${info.width}x${info.height})",
                     LogSeverity.SUCCESS
                 )
-                statusMessage.value = "Loaded ${info.displayName}"
+                statusMessage.value = getApplication<Application>().getString(R.string.status_loaded, info.displayName)
             } else {
-                statusMessage.value = "Failed to import selected image"
+                statusMessage.value = getApplication<Application>().getString(R.string.status_failed_import_image)
             }
         }
     }
@@ -334,7 +335,7 @@ class MinatiVCamViewModel(application: Application) : AndroidViewModel(applicati
                     "Provider + RemotePrefs + 127.0.0.1 Bridge READY (source=$src, liveness=$live)",
                     LogSeverity.SUCCESS
                 )
-                statusMessage.value = "IPC & Bridge verified OK"
+                statusMessage.value = getApplication<Application>().getString(R.string.status_ipc_bridge_ok)
             } else {
                 HookLogRepository.addLog(
                     ctx.packageName,
@@ -342,7 +343,7 @@ class MinatiVCamViewModel(application: Application) : AndroidViewModel(applicati
                     "VirtualCamProvider call failed",
                     LogSeverity.WARN
                 )
-                statusMessage.value = "IPC check failed"
+                statusMessage.value = getApplication<Application>().getString(R.string.status_ipc_check_failed)
             }
         }
     }
